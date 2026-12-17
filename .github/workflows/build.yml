@@ -1,0 +1,19 @@
+name: Build Bicep
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Compile Bicep
+        run: |
+          az bicep install
+          az bicep build --file src/main.bicep
