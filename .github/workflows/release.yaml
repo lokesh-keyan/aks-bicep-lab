@@ -39,3 +39,12 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Create lab resource group
+        env:
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+        run: |
+          az group create \
+            --name rg-aks-bicep-lab \
+            --location westus2 \
+            --subscription "$AZURE_SUBSCRIPTION_ID" \
+            --output table
