@@ -38,5 +38,11 @@ resource cluster 'Microsoft.ContainerService/managedClusters@2025-03-01' = {
         vnetSubnetID: nodeSubnetId
       }
     ]
+    networkProfile: {
+      networkPlugin: 'azure'
+      networkPluginMode: 'Overlay'
+      networkDataplane: 'cilium'
+      outboundType: 'loadBalancer'
+    }
   }
 }
