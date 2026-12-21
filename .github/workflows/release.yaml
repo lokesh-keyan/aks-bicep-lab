@@ -48,7 +48,7 @@ jobs:
             --location westus2 \
             --subscription "$AZURE_SUBSCRIPTION_ID" \
             --output table
-      - name: Deploy starter template
+      - name: Validate starter template
         env:
           AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
         run: |
@@ -57,10 +57,8 @@ jobs:
             --subscription "$AZURE_SUBSCRIPTION_ID" \
             --query location --output tsv)
 
-          az deployment group create \
-            --resource-group rg-aks-bicep-lab \
-            --subscription "$AZURE_SUBSCRIPTION_ID" \
-            --template-file main.json \
-            --parameters location="$location" \
-            --query 'properties.outputs.selectedLocation.value' \
-            --output tsv
+            az deployment group validate \
+              --resource-group rg-aks-bicep-lab \
+              --subscription "$AZURE_SUBSCRIPTION_ID" \
+              --template-file main.json \
+              --parameters location="$location"
