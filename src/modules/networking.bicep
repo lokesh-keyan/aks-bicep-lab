@@ -11,11 +11,19 @@ resource vnet 'Microsoft.Network/virtualNetworks@2024-10-01' = {
   }
 }
 
+resource nodeNsg 'Microsoft.Network/networkSecurityGroups@2024-10-01' = {
+  name: 'nsg-aks-bicep-lab-nodes'
+  location: location
+}
+
 resource nodeSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-10-01' = {
   parent: vnet
   name: 'snet-aks-nodes'
   properties: {
     addressPrefix: '10.20.1.0/24'
+    networkSecurityGroup: {
+      id: nodeNsg.id
+    }
   }
 }
 
