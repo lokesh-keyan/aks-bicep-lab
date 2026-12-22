@@ -27,6 +27,10 @@ jobs:
             jq -e '.path == ".github/workflows/build.yml" and
                    .event == "push" and .head_branch == "main" and
                    .conclusion == "success"'
+      - name: Check out lab configuration
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
       - name: Download compiled ARM template
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -61,13 +65,13 @@ jobs:
               --resource-group rg-aks-bicep-lab \
               --subscription "$AZURE_SUBSCRIPTION_ID" \
               --template-file main.json \
-              --parameters location="$location" \
+              --parameters @src/config/lab.parameters.json location="$location" \
               --output none || exit 1
 
             az deployment group create \
               --resource-group rg-aks-bicep-lab \
               --subscription "$AZURE_SUBSCRIPTION_ID" \
               --template-file main.json \
-              --parameters location="$location" \
+              --parameters @src/config/lab.parameters.json location="$location" \
               --query 'properties.outputs.selectedLocation.value' \
               --output tsv

@@ -1,5 +1,14 @@
 param location string
 
+@sealed()
+type ClusterConfigV1 = {
+  schemaVersion: 1
+  kubernetesVersion: string
+  systemNodeVmSize: string
+}
+
+param clusterConfig ClusterConfigV1
+
 module locationModule './modules/location.bicep' = {
   name: 'resolve-location'
   params: {
@@ -30,8 +39,8 @@ module aks './modules/aks.bicep' = {
   params: {
     clusterName: clusterName
     location: location
-    kubernetesVersion: '1.37.2'
-    nodeVmSize: 'Standard_D4ds_v5'
+    kubernetesVersion: clusterConfig.kubernetesVersion
+    nodeVmSize: clusterConfig.systemNodeVmSize
     nodeSubnetId: networking.outputs.nodeSubnetId
     clusterIdentityResourceId: clusterIdentity.outputs.identityResourceId
   }
