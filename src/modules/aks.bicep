@@ -42,7 +42,7 @@ resource cluster 'Microsoft.ContainerService/managedClusters@2025-03-01' = {
       networkPlugin: 'azure'
       networkPluginMode: 'Overlay'
       networkDataplane: 'cilium'
-      outboundType: 'loadBalancer'
+      outboundType: 'userAssignedNATGateway'
     }
   }
 }
