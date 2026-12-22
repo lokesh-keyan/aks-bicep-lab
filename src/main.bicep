@@ -1,13 +1,5 @@
 param location string
-
-@sealed()
-type ClusterConfigV1 = {
-  schemaVersion: 1
-  kubernetesVersion: string
-  systemNodeVmSize: string
-  systemNodeCount: int?
-}
-
+import { ClusterConfigV1 } from './contracts/cluster-config.bicep'
 param clusterConfig ClusterConfigV1
 
 module locationModule './modules/location.bicep' = {

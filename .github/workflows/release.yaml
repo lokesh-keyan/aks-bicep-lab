@@ -10,6 +10,7 @@ on:
 
 permissions:
   actions: read
+  contents: read
   id-token: write
 
 jobs:
@@ -61,17 +62,22 @@ jobs:
             --subscription "$AZURE_SUBSCRIPTION_ID" \
             --query location --output tsv)
 
+          params_file="$RUNNER_TEMP/lab.parameters.json"
+          LAB_DEPLOYMENT_LOCATION="$location" az bicep build-params \
+            --file src/config/lab.bicepparam \
+            --outfile "$params_file" || exit 1
+
             az deployment group validate \
               --resource-group rg-aks-bicep-lab \
               --subscription "$AZURE_SUBSCRIPTION_ID" \
               --template-file main.json \
-              --parameters @src/config/lab.parameters.json location="$location" \
+              --parameters @"$params_file" location="$location" \
               --output none || exit 1
 
             az deployment group create \
               --resource-group rg-aks-bicep-lab \
               --subscription "$AZURE_SUBSCRIPTION_ID" \
               --template-file main.json \
-              --parameters @src/config/lab.parameters.json location="$location" \
+              --parameters @"$params_file" location="$location" \
               --query 'properties.outputs.selectedLocation.value' \
               --output tsv
