@@ -4,6 +4,7 @@ param kubernetesVersion string
 param nodeVmSize string
 param nodeSubnetId string
 param clusterIdentityResourceId string
+param systemNodeCount int
 
 resource cluster 'Microsoft.ContainerService/managedClusters@2025-03-01' = {
   name: clusterName
@@ -33,7 +34,7 @@ resource cluster 'Microsoft.ContainerService/managedClusters@2025-03-01' = {
         type: 'VirtualMachineScaleSets'
         osType: 'Linux'
         vmSize: nodeVmSize
-        count: 2
+        count: systemNodeCount
         availabilityZones: ['1']
         vnetSubnetID: nodeSubnetId
       }

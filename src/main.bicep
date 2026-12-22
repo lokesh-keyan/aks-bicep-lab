@@ -5,6 +5,7 @@ type ClusterConfigV1 = {
   schemaVersion: 1
   kubernetesVersion: string
   systemNodeVmSize: string
+  systemNodeCount: int?
 }
 
 param clusterConfig ClusterConfigV1
@@ -43,6 +44,7 @@ module aks './modules/aks.bicep' = {
     nodeVmSize: clusterConfig.systemNodeVmSize
     nodeSubnetId: networking.outputs.nodeSubnetId
     clusterIdentityResourceId: clusterIdentity.outputs.identityResourceId
+    systemNodeCount: clusterConfig.?systemNodeCount ?? 2
   }
 }
 
