@@ -57,6 +57,13 @@ jobs:
             --subscription "$AZURE_SUBSCRIPTION_ID" \
             --query location --output tsv)
 
+            az deployment group validate \
+              --resource-group rg-aks-bicep-lab \
+              --subscription "$AZURE_SUBSCRIPTION_ID" \
+              --template-file main.json \
+              --parameters location="$location" \
+              --output none || exit 1
+
             az deployment group create \
               --resource-group rg-aks-bicep-lab \
               --subscription "$AZURE_SUBSCRIPTION_ID" \
