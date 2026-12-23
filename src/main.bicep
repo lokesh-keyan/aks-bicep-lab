@@ -37,6 +37,7 @@ module aks './modules/aks.bicep' = {
     nodeSubnetId: networking.outputs.nodeSubnetId
     clusterIdentityResourceId: clusterIdentity.outputs.identityResourceId
     systemNodeCount: clusterConfig.?systemNodeCount ?? 2
+    workloadNodeCount: clusterConfig.?workloadPool.?nodeCount
   }
 }
 

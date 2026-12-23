@@ -5,6 +5,7 @@ param nodeVmSize string
 param nodeSubnetId string
 param clusterIdentityResourceId string
 param systemNodeCount int
+param workloadNodeCount int?
 
 resource cluster 'Microsoft.ContainerService/managedClusters@2025-03-01' = {
   name: clusterName
@@ -45,5 +46,18 @@ resource cluster 'Microsoft.ContainerService/managedClusters@2025-03-01' = {
       networkDataplane: 'cilium'
       outboundType: 'userAssignedNATGateway'
     }
+  }
+}
+
+resource workloadPool 'Microsoft.ContainerService/managedClusters/agentPools@2025-03-01' = if (workloadNodeCount != null) {  parent: cluster
+  name: 'workload'
+  properties: {
+    mode: 'User'
+    type: 'VirtualMachineScaleSets'
+    osType: 'Linux'
+    vmSize: nodeVmSize
+    count: workloadNodeCount ?? 1
+    availabilityZones: ['1']
+    vnetSubnetID: nodeSubnetId
   }
 }
