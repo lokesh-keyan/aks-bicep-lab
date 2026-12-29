@@ -1,3 +1,3 @@
-using '../shared/acr.bicep'
+using '../shared/main.bicep'
 
 param acrName = 'acrakslab12345'

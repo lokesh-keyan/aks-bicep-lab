@@ -1,6 +1,6 @@
 # Lab ACR deployment plan
 
-Status: Draft
+Status: Ready for Validation
 
 ## Goal
 
