@@ -1,6 +1,6 @@
 # Lab ACR deployment plan
 
-Status: Ready for Validation
+Status: Validated
 
 ## Goal
 
@@ -20,3 +20,13 @@ Reproduce the refactor branch's authenticated ACR image-pull flow in the persona
 - Preview the shared resource group, registry, and access changes before deployment.
 - After deployment approval, deploy the registry, publish a test image, and verify the workload pool can pull it using the kubelet identity.
 - Review cleanup and ongoing charges for the shared registry independently of the cluster.
+
+## 7. Validation Proof
+
+The `validate-deployment.ps1` preflight ran these checks against the subscription-scoped ACR wrapper in `westus2`. In the commands below, `<compiled-parameters.json>` represents the temporary ARM parameter file compiled from `src\config\acr.bicepparam`.
+
+- **Bicep build passed:** `az bicep build --file .\src\shared\main.bicep`.
+- **ARM validation passed:** `az deployment sub validate --location westus2 --template-file .\src\shared\main.bicep --parameters "<compiled-parameters.json>"`.
+- **What-if passed:** `az deployment sub what-if --location westus2 --template-file .\src\shared\main.bicep --parameters "<compiled-parameters.json>"`. The preview showed two creates: the shared resource group and Standard ACR. No AKS changes.
+- ASC Default shows Audit as the default effect for both ACR networking policies. The effective assignment values weren’t checked.
+- **Static role review:** The registry template creates no role assignments. AKS kubelet pull access will be granted separately after the registry exists.
